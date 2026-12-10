@@ -5,9 +5,8 @@ name: deploy site
 on:
   push:
     branches: [main]
-    paths:
-      - "site/**"
-      - ".github/workflows/deploy-site.yml"
+    paths-ignore:
+      - ".github/**"
   workflow_dispatch:
 
 permissions:
