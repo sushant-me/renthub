@@ -2,6 +2,18 @@
 (function () {
   "use strict";
 
+  // Clickjacking defence for GitHub Pages (which cannot send X-Frame-Options).
+  // frame-busting: never render inside a third-party frame.
+  try {
+    if (window.top !== window.self) {
+      window.top.location = window.self.location;
+      return;
+    }
+  } catch (e) {
+    document.documentElement.style.display = "none";
+    return;
+  }
+
   var header = document.querySelector("[data-header]");
   function onScroll() {
     if (!header) return;
